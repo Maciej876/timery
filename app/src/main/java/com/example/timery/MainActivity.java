@@ -17,8 +17,8 @@ public class MainActivity extends AppCompatActivity {
     private int ileSekund;
     private boolean czyidzie = false;
     TextView textView;
-    Button button;
-    Button button2;
+    Button buttonStart;
+    Button buttonStop;
     Button button3;
     Button button4;
 
@@ -28,10 +28,11 @@ public class MainActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
         textView = findViewById(R.id.textView);
-        button = findViewById(R.id.button);
-        button2 = findViewById(R.id.button2);
+        buttonStart = findViewById(R.id.button);
+        buttonStop = findViewById(R.id.button2);
         button3 = findViewById(R.id.button3);
         button4 = findViewById(R.id.button4);
+
         Handler handler = new Handler();
         handler.post(
                 new Runnable() {
@@ -39,11 +40,34 @@ public class MainActivity extends AppCompatActivity {
                     public void run() {
                         if (czyidzie) {
                             ileSekund++;
-                            textView.setText("" + ileSekund);
+                            textView.setText();
                         }
                         handler.postDelayed(this, 1000);
                     }
                 }
         );
+        buttonStart.setOnClickListener(
+                new View.OnClickListener() {
+                    @Override
+                    public void onClick(View view) {
+                        czyidzie = true;
+                    }
+                }
+        );
+        buttonStop.setOnClickListener(
+                new View.OnClickListener() {
+                    @Override
+                    public void onClick(View view) {
+                        czyidzie = false;
+                    }
+                }
+        );
+
+        private String zwrocLadnyCzas(int ileSekund){
+            int sekundy = ileSekund;
+            int minuty = (ileSekund/60)%60;
+            int godziny = ileSekund/3600;
+            return String.format("%02d:%02d:%02d", godziny, minuty, sekundy)
+        }
     };
 }
